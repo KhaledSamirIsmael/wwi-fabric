@@ -57,6 +57,16 @@ table Trip
 
 		changedProperty = Name
 
+	measure 'Avg Revenue per Trip' = DIVIDE([Total Revenue], [Trips])
+		displayFolder: Measures
+		lineageTag: 15ed7b6a-5bf4-4f5e-992c-6e97e6f2bf4f
+
+		changedProperty = DisplayFolder
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column DateID
 		dataType: int64
 		formatString: 0
