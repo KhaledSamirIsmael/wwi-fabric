@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Weather",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Weather",
+        "itemId": "98c2cf12-9eb3-8ab7-4008-c9089e878866",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Warehouse"
+      }
+    }
+  }
+]

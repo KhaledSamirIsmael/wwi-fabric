@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Clean Customers"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e99b67e7-c6a9-8f9d-4f55-93557c418d94"
+  }
+}

@@ -1,0 +1,38 @@
+table 'Calculation group'
+	lineageTag: 9fe3198c-8504-4dfd-9575-dcc203368392
+
+	calculationGroup
+
+		calculationItem Thousands = SELECTEDMEASURE () / 1000
+
+			formatStringDefinition = ",0.0K"
+
+		calculationItem Current = SELECTEDMEASURE()
+
+			formatStringDefinition = ",0.0"
+
+		calculationItem YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Date'[Date] ) )
+
+			formatStringDefinition = ",0.0"
+
+	column 'Calculation group column'
+		dataType: string
+		lineageTag: c5b5e508-6ecf-499e-a11e-8a6c8f20f543
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: f790dd85-0496-49d5-8b18-ae84c54456c5
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calculation group' = calculationGroup
+		mode: import
+

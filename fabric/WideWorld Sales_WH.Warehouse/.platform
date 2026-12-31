@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "WideWorld Sales_WH",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "98c2cf12-9eb3-8ab7-4008-c9089e878866"
+  }
+}

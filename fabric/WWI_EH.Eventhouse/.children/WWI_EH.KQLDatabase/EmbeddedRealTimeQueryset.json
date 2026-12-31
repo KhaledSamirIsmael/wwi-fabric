@@ -1,0 +1,34 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "da1b2b40-a17b-494a-9e21-c777a9eaac84",
+        "clusterUri": "https://trd-pq68vzd8275p2dhksq.z3.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "bc51c317-102f-4131-a4a5-0cc358f30754"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "9f9bc2e5-f9be-4e55-a6e7-8f204d713806",
+        "content": "CityKQL\n| where SalesTerritory == \"Great Lakes\"\n| summarize Cities = count() by StateProvince\n| order by Cities desc",
+        "title": "Tab",
+        "dataSourceId": "da1b2b40-a17b-494a-9e21-c777a9eaac84"
+      },
+      {
+        "id": "97b44848-5b9e-4218-a281-5756b653b0d5",
+        "content": "CityKQL\n| summarize Population = sum(LatestRecordedPopulation) by SalesTerritory\n| top 3 by Population   ",
+        "title": "",
+        "dataSourceId": "da1b2b40-a17b-494a-9e21-c777a9eaac84"
+      },
+      {
+        "id": "44e80cf5-3558-42ad-ad3f-6ab3ed3a2ca6",
+        "content": "explain\nSELECT SalesTerritory, COUNT(*) FROM CityKQL GROUP BY SalesTerritory",
+        "title": "",
+        "dataSourceId": "da1b2b40-a17b-494a-9e21-c777a9eaac84"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

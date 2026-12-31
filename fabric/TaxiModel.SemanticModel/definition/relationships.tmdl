@@ -1,0 +1,17 @@
+relationship 7158d8b6-eae6-0d1e-2082-ea4058d232fe
+	fromColumn: Trip.DateID
+	toColumn: Date.DateID
+
+relationship ad273c78-0fc8-5929-4487-68c53bffbe8f
+	fromColumn: Trip.PickupGeographyID
+	toColumn: Geography.GeographyID
+
+relationship 6c386df7-60ac-5d1a-00ba-2ad3e2580ac0
+	isActive: false
+	fromColumn: Trip.DropoffGeographyID
+	toColumn: Geography.GeographyID
+
+relationship 92abfee5-7c21-ccc2-ff4d-7803c722b5ba
+	fromColumn: Trip.MedallionID
+	toColumn: Medallion.MedallionID
+

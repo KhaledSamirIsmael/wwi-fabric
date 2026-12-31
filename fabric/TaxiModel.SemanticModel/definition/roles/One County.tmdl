@@ -1,0 +1,7 @@
+role 'One County'
+	modelPermission: read
+
+	tablePermission Geography = [County] == "Manhattan County"
+
+	annotation PBI_Id = 35eb22640f6e44f8bae08d51a0974641
+

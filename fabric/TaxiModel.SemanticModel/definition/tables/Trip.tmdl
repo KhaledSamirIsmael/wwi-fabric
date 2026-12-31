@@ -1,0 +1,323 @@
+table Trip
+	lineageTag: fe09e601-5c74-43c6-b50c-3ce045c275f0
+	sourceLineageTag: [dbo].[Trip]
+
+	measure 'Total Revenue' = SUM ( Trip[TotalAmount] )
+		formatString: 0
+		displayFolder: Measures
+		lineageTag: 6dabaf54-2d30-4b97-b6d3-de2c757cbeef
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure Trips = COUNTROWS ( Trip )
+		formatString: 0
+		displayFolder: Measures
+		lineageTag: 091d17c4-ea32-43f6-b464-151c3ea00de4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Avg Fare' = DIVIDE ( [Total Revenue], [Trips] )
+		displayFolder: Measures
+		lineageTag: ac0f2e29-6495-437e-b991-cf7f968416f1
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dropoff Trips' = CALCULATE ( [Trips], USERELATIONSHIP ( Trip[DropoffGeographyID], Geography[GeographyID] ) )
+		formatString: 0
+		displayFolder: Measures
+		lineageTag: 7db06d21-0a62-4f09-9083-e35cbe2cfa32
+
+		changedProperty = DisplayFolder
+
+		changedProperty = Name
+
+	measure 'Rank Skip' = IF ( ISBLANK ( [Trips] ), BLANK (), RANKX ( ALL ( 'Date'[Date] ), [Trips], , DESC, Skip ) )
+		formatString: 0
+		displayFolder: Measures
+		lineageTag: 7ad0a2de-e944-4601-a194-b9d0a49287f3
+
+		changedProperty = DisplayFolder
+
+		changedProperty = Name
+
+	measure 'Rank Dense' = IF ( ISBLANK ( [Trips] ), BLANK (), RANKX ( ALL ( 'Date'[Date] ), [Trips], , DESC, Dense ) )
+		formatString: 0
+		displayFolder: Measures
+		lineageTag: 78c7c92f-07ce-4ac5-965e-5bf949866310
+
+		changedProperty = DisplayFolder
+
+		changedProperty = Name
+
+	column DateID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 652d0366-42f4-4f5d-9bc8-e4e9737e375c
+		sourceLineageTag: DateID
+		summarizeBy: none
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedallionID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 48dc8ebe-8eb2-4f92-95a6-dd5253f7925e
+		sourceLineageTag: MedallionID
+		summarizeBy: none
+		sourceColumn: MedallionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HackneyLicenseID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d5206a69-98a2-4812-b9f4-8daa9b351231
+		sourceLineageTag: HackneyLicenseID
+		summarizeBy: count
+		sourceColumn: HackneyLicenseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickupTimeID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 58d082dd-c3df-4886-bdbe-a08e47e15484
+		sourceLineageTag: PickupTimeID
+		summarizeBy: count
+		sourceColumn: PickupTimeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DropoffTimeID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e5ebdabe-e1c5-4bc0-b6c2-6129c551363a
+		sourceLineageTag: DropoffTimeID
+		summarizeBy: count
+		sourceColumn: DropoffTimeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickupGeographyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9a26bb7f-347d-42ca-bff3-cc8349a547dd
+		sourceLineageTag: PickupGeographyID
+		summarizeBy: none
+		sourceColumn: PickupGeographyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DropoffGeographyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: baeb57db-7733-420c-ae11-3aa8b4a34fbe
+		sourceLineageTag: DropoffGeographyID
+		summarizeBy: count
+		sourceColumn: DropoffGeographyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickupLatitude
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 71fbbab4-11c6-4b61-b677-1a82128b7865
+		sourceLineageTag: PickupLatitude
+		summarizeBy: sum
+		sourceColumn: PickupLatitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PickupLongitude
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 3cce450d-a433-4e2b-8665-04f1c30eaf25
+		sourceLineageTag: PickupLongitude
+		summarizeBy: sum
+		sourceColumn: PickupLongitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PickupLatLong
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: a60de2d2-1dbd-46e2-b55b-1b4e96369e0b
+		sourceLineageTag: PickupLatLong
+		summarizeBy: none
+		sourceColumn: PickupLatLong
+
+		annotation SummarizationSetBy = Automatic
+
+	column DropoffLatitude
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 320d8336-c4f5-449f-86d4-b4f46be817c9
+		sourceLineageTag: DropoffLatitude
+		summarizeBy: sum
+		sourceColumn: DropoffLatitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DropoffLongitude
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 4c0f6a0e-1edc-4b3a-875a-ef292a6080ce
+		sourceLineageTag: DropoffLongitude
+		summarizeBy: sum
+		sourceColumn: DropoffLongitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DropoffLatLong
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: da641947-b46a-4a6e-8a90-8d406c393596
+		sourceLineageTag: DropoffLatLong
+		summarizeBy: none
+		sourceColumn: DropoffLatLong
+
+		annotation SummarizationSetBy = Automatic
+
+	column PassengerCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b9a525ff-8652-446a-afb4-606ded06add1
+		sourceLineageTag: PassengerCount
+		summarizeBy: sum
+		sourceColumn: PassengerCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripDurationSeconds
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a76b4e05-d679-4abd-83b3-8065c369e2b0
+		sourceLineageTag: TripDurationSeconds
+		summarizeBy: sum
+		sourceColumn: TripDurationSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripDistanceMiles
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 294028e8-494f-4fe7-9d10-7c2d35c1b015
+		sourceLineageTag: TripDistanceMiles
+		summarizeBy: sum
+		sourceColumn: TripDistanceMiles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaymentType
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 9ef93ab4-7290-4328-ab79-ac1ac70c3f61
+		sourceLineageTag: PaymentType
+		summarizeBy: none
+		sourceColumn: PaymentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FareAmount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: decimal(18, 0)
+		lineageTag: 18f928c7-7142-42a5-92f9-5b734936c028
+		sourceLineageTag: FareAmount
+		summarizeBy: sum
+		sourceColumn: FareAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurchargeAmount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: decimal(18, 0)
+		lineageTag: cfa57f2d-72e7-450b-af23-220c212be300
+		sourceLineageTag: SurchargeAmount
+		summarizeBy: sum
+		sourceColumn: SurchargeAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaxAmount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: decimal(18, 0)
+		lineageTag: b8a50310-ca55-4cdc-b4cf-293199c2dae5
+		sourceLineageTag: TaxAmount
+		summarizeBy: sum
+		sourceColumn: TaxAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipAmount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: decimal(18, 0)
+		lineageTag: cbfa6907-5982-4b30-a98e-8288a85bfbc0
+		sourceLineageTag: TipAmount
+		summarizeBy: sum
+		sourceColumn: TipAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TollsAmount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: decimal(18, 0)
+		lineageTag: 422806c2-5566-4266-b831-96e6c2353511
+		sourceLineageTag: TollsAmount
+		summarizeBy: sum
+		sourceColumn: TollsAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalAmount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: decimal(18, 0)
+		lineageTag: 557aacba-1774-460f-8639-57f2855aea80
+		sourceLineageTag: TotalAmount
+		summarizeBy: sum
+		sourceColumn: TotalAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Trip = entity
+		mode: directLake
+		source
+			entityName: Trip
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

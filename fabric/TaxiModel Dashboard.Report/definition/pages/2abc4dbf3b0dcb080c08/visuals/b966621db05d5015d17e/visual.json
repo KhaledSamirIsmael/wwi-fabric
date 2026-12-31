@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "b966621db05d5015d17e",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 1080.2003338898164,
+    "width": 769.28213689482482,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trip"
+                    }
+                  },
+                  "Property": "Trips"
+                }
+              },
+              "queryRef": "Trip.Trips",
+              "nativeQueryRef": "Trips"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trip"
+                    }
+                  },
+                  "Property": "Rank Skip"
+                }
+              },
+              "queryRef": "Trip.Rank Skip",
+              "nativeQueryRef": "Rank Skip"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Trip"
+                    }
+                  },
+                  "Property": "Rank Dense"
+                }
+              },
+              "queryRef": "Trip.Rank Dense",
+              "nativeQueryRef": "Rank Dense"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Trip"
+                  }
+                },
+                "Property": "Trips"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "907ed692e291ce187ee0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Trip"
+              }
+            },
+            "Property": "Trips"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3fb7732365e6357bccb4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Trip"
+              }
+            },
+            "Property": "Rank Skip"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "40c3734846b3eaad4e09",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Trip"
+              }
+            },
+            "Property": "Rank Dense"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e890e82a5b880116ce17",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

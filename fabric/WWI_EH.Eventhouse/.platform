@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "WWI_EH",
+    "description": "WWI_EH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ac5084e7-ec85-b2e7-403c-88b4da06a533"
+  }
+}
