@@ -47,6 +47,9 @@ Dev workspace ──> Deployment pipeline ──> Test workspace
 ![CityKQL table](images/kql-table.png)
 ![dimension_city shortcut](images/kql-shortcut.png)
 
+**KQL query:** population summed by sales territory, top 3.
+![KQL query result](images/kql-query.png)
+
 **Deployment pipeline:** Development deployed to Test.
 ![Deployment pipeline](images/deployment-pipeline.png)
 
