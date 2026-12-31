@@ -50,6 +50,9 @@ Dev workspace ──> Deployment pipeline ──> Test workspace
 **Deployment pipeline:** Development deployed to Test.
 ![Deployment pipeline](images/deployment-pipeline.png)
 
+**Git integration:** a change made in the WWI-Feature workspace, merged into master through a pull request.
+![Git pull request](images/git-pull-request.png)
+
 ## Skills
 
 Microsoft Fabric · Lakehouse · Data Warehouse (T-SQL) · Dataflow Gen2 · Data pipelines · Direct Lake · DAX · Row-level and column-level security · KQL · Deployment pipelines · Git integration
