@@ -33,11 +33,22 @@ Dev workspace ──> Deployment pipeline ──> Test workspace
 
 ## Screenshots
 
-![Pipeline run](images/pipeline-run.png)
+**Copy job:** Wide World Importers sample data copied into the lakehouse.
+![Copy job run](images/copy-job-run.png)
+
+**Daily Load pipeline:** the dataflow runs first, then the stored procedure, linked on success.
+![Daily Load pipeline](images/pipeline.png)
+
+**Model RLS test:** viewing the report as the One County role shows 2,000 of 10,000 trips, with the calculation group items beside it.
 ![Model RLS test](images/rls-test.png)
-![KQL results](images/kql-results.png)
+
+**Eventhouse:** the WWI_EH KQL database with the CityKQL table and the dimension_city shortcut.
+![Eventhouse overview](images/eventhouse-overview.png)
+![CityKQL table](images/kql-table.png)
+![dimension_city shortcut](images/kql-shortcut.png)
+
+**Deployment pipeline:** Development deployed to Test.
 ![Deployment pipeline](images/deployment-pipeline.png)
-![Git commit](images/git-commit.png)
 
 ## Skills
 
