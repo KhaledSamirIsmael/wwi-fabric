@@ -4,7 +4,7 @@ table Trip
 
 	measure 'Total Revenue' = SUM ( Trip[TotalAmount] )
 		formatString: 0
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: 6dabaf54-2d30-4b97-b6d3-de2c757cbeef
 
 		changedProperty = Name
@@ -13,7 +13,7 @@ table Trip
 
 	measure Trips = COUNTROWS ( Trip )
 		formatString: 0
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: 091d17c4-ea32-43f6-b464-151c3ea00de4
 
 		changedProperty = Name
@@ -21,7 +21,7 @@ table Trip
 		changedProperty = DisplayFolder
 
 	measure 'Avg Fare' = DIVIDE ( [Total Revenue], [Trips] )
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: ac0f2e29-6495-437e-b991-cf7f968416f1
 
 		changedProperty = Name
@@ -32,7 +32,7 @@ table Trip
 
 	measure 'Dropoff Trips' = CALCULATE ( [Trips], USERELATIONSHIP ( Trip[DropoffGeographyID], Geography[GeographyID] ) )
 		formatString: 0
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: 7db06d21-0a62-4f09-9083-e35cbe2cfa32
 
 		changedProperty = DisplayFolder
@@ -41,7 +41,7 @@ table Trip
 
 	measure 'Rank Skip' = IF ( ISBLANK ( [Trips] ), BLANK (), RANKX ( ALL ( 'Date'[Date] ), [Trips], , DESC, Skip ) )
 		formatString: 0
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: 7ad0a2de-e944-4601-a194-b9d0a49287f3
 
 		changedProperty = DisplayFolder
@@ -50,7 +50,7 @@ table Trip
 
 	measure 'Rank Dense' = IF ( ISBLANK ( [Trips] ), BLANK (), RANKX ( ALL ( 'Date'[Date] ), [Trips], , DESC, Dense ) )
 		formatString: 0
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: 78c7c92f-07ce-4ac5-965e-5bf949866310
 
 		changedProperty = DisplayFolder
@@ -58,7 +58,7 @@ table Trip
 		changedProperty = Name
 
 	measure 'Avg Revenue per Trip' = DIVIDE([Total Revenue], [Trips])
-		displayFolder: Measures
+		displayFolder: Measure
 		lineageTag: 15ed7b6a-5bf4-4f5e-992c-6e97e6f2bf4f
 
 		changedProperty = DisplayFolder
